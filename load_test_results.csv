@@ -1,0 +1,8 @@
+consistency,concurrency,writes,seconds,writes_per_sec,errors
+ONE,32,100000,41.81,2392,0
+ONE,128,100000,34.8,2874,0
+LOCAL_QUORUM,32,100000,59.36,1685,0
+LOCAL_QUORUM,128,100000,59.97,1667,0
+
+q2_p50_ms,q2_p95_ms,q2_p99_ms
+15.6,22.1,30.6

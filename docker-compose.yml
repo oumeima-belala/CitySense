@@ -1,0 +1,43 @@
+services:
+  cass1:
+    image: cassandra:4.1
+    container_name: cass1
+    environment: &env
+      CASSANDRA_CLUSTER_NAME: citysense
+      CASSANDRA_DC: dc1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      CASSANDRA_SEEDS: cass1
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    ports: ["9042:9042"]
+    volumes: ["cass1_data:/var/lib/cassandra"]
+    networks:
+      citynet:
+        ipv4_address: 172.30.0.2
+  cass2:
+    image: cassandra:4.1
+    container_name: cass2
+    environment: *env
+    volumes: ["cass2_data:/var/lib/cassandra"]
+    networks:
+      citynet:
+        ipv4_address: 172.30.0.3
+  cass3:
+    image: cassandra:4.1
+    container_name: cass3
+    environment: *env
+    volumes: ["cass3_data:/var/lib/cassandra"]
+    networks:
+      citynet:
+        ipv4_address: 172.30.0.4
+
+networks:
+  citynet:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  cass1_data:
+  cass2_data:
+  cass3_data:
