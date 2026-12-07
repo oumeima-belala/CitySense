@@ -4,8 +4,7 @@ Alimente la jauge Q6, le panneau Q2 et la détection de spoofing Q4 du dashboard
 Usage : python stream.py [--interval 60] [--spoof-every 10] [--no-detect]
   --interval     secondes entre deux cycles (60 = réaliste ; 5 pour une démo rapide)
   --spoof-every  tous les N cycles, un capteur aléatoire déclare un autre district (0 = jamais)
-  --no-detect    ne lance pas detect_spoofing après chaque cycle
-Ctrl+C pour arrêter. Tolère la panne d'un nœud (LOCAL_QUORUM, RF=3).
+  --no-detect    ne lance pas detect_spoofing après chaque cycle. Tolère la panne d'un nœud (LOCAL_QUORUM, RF=3).
 """
 import argparse, random, time, datetime
 from cassandra import ConsistencyLevel
