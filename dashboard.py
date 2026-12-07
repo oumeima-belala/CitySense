@@ -31,14 +31,14 @@ def rows_to_df(rows):
 
 st.title("CitySense : qualité de l'air")
 
-# ------------------------------------------------------------------ Capteur
+# Capteur
 sensors = sorted(r.sensor_id for r in s.execute("SELECT sensor_id FROM sensors"))
 if not sensors:
     st.warning("Aucun capteur : lancez seed_sensors.py")
     st.stop()
 sid = st.selectbox("Capteur", sensors)
 
-# ------------------------------------------------------------------ Q2 + Q6
+# Q2 + Q6
 c1, c2 = st.columns([3, 2])
 with c1:
     st.subheader("20 dernières mesures (Q2)")
@@ -68,7 +68,7 @@ with c2:
     fig.update_layout(height=300, margin=dict(l=20, r=20, t=60, b=10))
     st.plotly_chart(fig)
 
-# ------------------------------------------------------------------ Q5
+# Q5
 st.subheader("AQI moyen quotidien par district (Q5)")
 q5 = []
 for d in DISTRICTS:
@@ -82,7 +82,7 @@ if q5:
 else:
     st.info("Aucune donnée Q5 : lancez `python daily_job.py`")
 
-# ------------------------------------------------------------------ Q4
+# Q4
 st.subheader("Alertes de spoofing (Q4)")
 alerts = []
 for delta in (0, 1):  # aujourd'hui et hier (UTC)
@@ -95,7 +95,7 @@ if alerts:
 else:
     st.success("Aucune alerte de spoofing")
 
-# ------------------------------------------------------------------ TTL
+# TTL
 st.subheader("Indicateur TTL (expiration automatique)")
 t1, t2 = st.columns(2)
 
